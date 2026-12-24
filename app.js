@@ -333,7 +333,7 @@ R.domElement.addEventListener("pointerup", (e) => {
   while (o && o !== santa) o = o.parent;
   if (o === santa && santa.visible) {
     jump = 1;
-    say("Ho ho ho! Merry Christmas from Santa Fidèle!");
+    say("Ho ho ho ! Joyeux Noël de la part du Père Noël Fidèle !");
   } else if (hit && hit.object.geometry.type === "BoxGeometry") {
     const q = hit.object.position;
     if (!hops.some((k) => k.m === hit.object))
@@ -345,8 +345,8 @@ R.domElement.addEventListener("pointerup", (e) => {
             m.geometry.type === "BoxGeometry",
         )
         .forEach((m) => hops.push({ m, y: m.position.y, life: 1 }));
-    const gifts = ["joy", "good health", "good luck", "lots of love", "success"];
-    say("Your gift: " + gifts[Math.floor(Math.random() * gifts.length)] + "!");
+    const gifts = ["de la joie", "de la santé", "de la chance", "beaucoup d’amour", "la réussite"];
+    say("Votre cadeau : " + gifts[Math.floor(Math.random() * gifts.length)] + " !");
     firework(hit.point);
   } else firework(ray.ray.at(cam.position.z, new THREE.Vector3()));
 });
@@ -484,7 +484,7 @@ function extra(t) {
 function showCard(open) {
   $("card").hidden = !open;
   santa.visible = !open;
-  $("toggle").textContent = open ? "Close" : "Make a wish";
+  $("toggle").textContent = open ? "Fermer" : "Faire un vœu";
   if (open) $("notice").hidden = true;
   $("toggle").setAttribute("aria-expanded", open);
 }
@@ -502,18 +502,18 @@ $("send").onclick = async () => {
     out.textContent = text;
     out.scrollIntoView({ block: "nearest" });
   };
-  if (!from || !wish) return show("Please write your name and your wish.");
+  if (!from || !wish) return show("Écrivez votre nom et votre vœu.");
 
   $("send").disabled = true;
-  show("Sending…");
+  show("Envoi en cours…");
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         access_key: ACCESS_KEY,
-        subject: "New Christmas wish from " + from,
-        from_name: "Merry Christmas page",
+        subject: "Nouveau vœu de Noël de " + from,
+        from_name: "Page de Noël",
         sender: from,
         recipient: who || "-",
         message: wish,
@@ -521,14 +521,14 @@ $("send").onclick = async () => {
     });
     const data = await res.json();
     if (!data.success) throw new Error(data.message);
-    show((who ? "Dear " + who + ",\n" : "") + wish + "\n— " + from + "\n\nWish sent ✔");
+    show((who ? "Bonjour " + who + ",\n" : "") + wish + "\n— " + from + "\n\nVœu envoyé ✔");
     $("msg").value = "";
     [-3, 0, 3].forEach((x, i) =>
       setTimeout(() => firework(new THREE.Vector3(x, 6 - (i % 2), 2)), i * 350),
     );
   } catch (error) {
     console.error(error);
-    show("Your wish was not sent. Check your connection and try again.");
+    show("Votre vœu n’a pas été envoyé. Vérifiez votre connexion et réessayez.");
   } finally {
     $("send").disabled = false;
   }
@@ -540,7 +540,7 @@ setTimeout(() => {
 }, 1500);
 setTimeout(() => ($("notice").hidden = true), 9000);
 $("notice").onclick = () => showCard(true);
-setTimeout(() => say("Tap Santa, the gifts or the sky!"), 10000);
+setTimeout(() => say("Touchez le Père Noël, les cadeaux ou le ciel !"), 10000);
 
 (function loop(t = 0) {
   if (!calm) {

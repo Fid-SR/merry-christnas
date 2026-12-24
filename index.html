@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Merry Christmas</title>
+    <title>Joyeux Noël</title>
     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <h1 aria-label="Merry Christmas">
+    <h1 lang="en" aria-label="Merry Christmas">
       <span aria-hidden="true" style="--i: 0">M</span
       ><span aria-hidden="true" style="--i: 1">e</span
       ><span aria-hidden="true" style="--i: 2">r</span
@@ -30,15 +30,15 @@
       ><span aria-hidden="true" style="--i: 14">s</span>
     </h1>
     <div id="bubble" role="status"></div>
-    <button type="button" id="notice" hidden>🔔 Please make a wish</button>
-    <button type="button" id="toggle" aria-controls="card" aria-expanded="false">Make a wish</button>
+    <button type="button" id="notice" hidden>🔔 Faites un vœu</button>
+    <button type="button" id="toggle" aria-controls="card" aria-expanded="false">Faire un vœu</button>
     <section id="card" hidden>
-      <label for="from">From</label><input id="from" maxlength="30" placeholder="Your name" autocomplete="off" />
-      <label for="who">To</label><input id="who" maxlength="30" placeholder="Who is it for?" autocomplete="off" />
-      <label for="msg">Make your wish</label
-      ><textarea id="msg" autocomplete="off" rows="3" maxlength="160" placeholder="Write your wish here…"></textarea>
-      <small>Your names and wish will sent to Fidéle.</small>
-      <button type="button" id="send">Send</button>
+      <label for="from">De la part de</label><input id="from" maxlength="30" placeholder="Votre nom" autocomplete="off" />
+      <label for="who">Pour</label><input id="who" maxlength="30" placeholder="Pour qui ?" autocomplete="off" />
+      <label for="msg">Votre vœu</label
+      ><textarea id="msg" autocomplete="off" rows="3" maxlength="160" placeholder="Écrivez votre vœu ici…"></textarea>
+      <small>Vos noms et votre vœu seront envoyés à Fidèle.</small>
+      <button type="button" id="send">Envoyer</button>
       <div id="out" role="status"></div>
     </section>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
