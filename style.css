@@ -1,0 +1,214 @@
+:root {
+  color-scheme: dark;
+  --sky: #14204a;
+  --deep: #070b1f;
+  --snow: #f4f8ff;
+  --gold: #ffd36b;
+  --red: #c8243a;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: radial-gradient(circle at 50% 65%, var(--sky), var(--deep) 75%);
+  color: var(--snow);
+  font-family: Georgia, serif;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+h1 {
+  position: fixed;
+  top: calc(3vh + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+  font:
+    700 clamp(2.6rem, 9vw, 6rem)/1 "Mountains of Christmas",
+    cursive;
+  color: var(--gold);
+  text-shadow:
+    0 1px 0 #d9a843,
+    0 3px 0 #b98a2c,
+    0 5px 0 #8f681c,
+    0 12px 24px #000a;
+}
+@media (max-height: 500px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+}
+h1 {
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  h1 {
+    font-size: 11vw;
+  }
+  #card {
+    width: 92vw;
+    padding: 14px;
+  }
+  #card button {
+    min-height: 48px;
+  }
+  #bubble {
+    font-size: 1.15rem;
+  }
+}
+#bubble {
+  position: fixed;
+  left: 50%;
+  top: 24%;
+  translate: -50%;
+  background: var(--snow);
+  color: var(--deep);
+  padding: 10px 18px;
+  border-radius: 20px;
+  font:
+    700 1.4rem "Mountains of Christmas",
+    cursive;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  text-align: center;
+  width: max-content;
+  max-width: 85vw;
+  z-index: 2;
+}
+#card {
+  position: fixed;
+  left: 50%;
+  top: 52%;
+  translate: -50% -50%;
+  width: min(88vw, 380px);
+  max-height: 55vh;
+  overflow: auto;
+  box-sizing: border-box;
+  background: #070b1fe8;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+  z-index: 2;
+}
+#card[hidden] {
+  display: none;
+}
+#card input,
+#card textarea {
+  font: inherit;
+  font-size: 16px;
+  padding: 9px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--snow);
+  color: var(--deep);
+}
+#out {
+  font:
+    700 1.5rem "Mountains of Christmas",
+    cursive;
+  color: var(--gold);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+h1 span {
+  display: inline-block;
+  animation: wave 2s ease-in-out calc(var(--i) * 0.1s) infinite;
+}
+@keyframes wave {
+  50% {
+    transform: translateY(-0.18em) rotate(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  h1 span {
+    animation: none;
+  }
+}
+
+#toggle {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  translate: -50%;
+  min-height: 48px;
+  white-space: nowrap;
+  z-index: 3;
+}
+#toggle,
+#card button {
+  background: var(--red);
+  color: var(--snow);
+  border: 2px solid var(--gold);
+  border-radius: 30px;
+  padding: 10px 22px;
+  font: inherit;
+  cursor: pointer;
+}
+/* téléphone à l'horizontale */
+@media (max-height: 500px) {
+  #card {
+    top: 56px;
+    translate: -50% 0;
+    max-height: calc(100% - 130px);
+  }
+  #toggle {
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+#card {
+  max-height: min(70vh, calc(100% - 170px));
+}
+#card small {
+  opacity: 0.8;
+}
+#card button:disabled {
+  opacity: 0.6;
+}
+#notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  translate: -50%;
+  white-space: nowrap;
+  background: var(--snow);
+  color: var(--deep);
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 12px 18px;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 24px #000a;
+  animation: pop 0.6s ease-out;
+  z-index: 3;
+}
+#notice[hidden] {
+  display: none;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+@media (max-height: 500px) {
+  #card {
+    top: 56px;
+    max-height: calc(100% - 130px);
+  }
+}

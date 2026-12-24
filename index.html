@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Merry Christmas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1 aria-label="Merry Christmas">
+      <span aria-hidden="true" style="--i: 0">M</span
+      ><span aria-hidden="true" style="--i: 1">e</span
+      ><span aria-hidden="true" style="--i: 2">r</span
+      ><span aria-hidden="true" style="--i: 3">r</span
+      ><span aria-hidden="true" style="--i: 4">y</span>&nbsp;<span
+        aria-hidden="true"
+        style="--i: 6"
+        >C</span
+      ><span aria-hidden="true" style="--i: 7">h</span
+      ><span aria-hidden="true" style="--i: 8">r</span
+      ><span aria-hidden="true" style="--i: 9">i</span
+      ><span aria-hidden="true" style="--i: 10">s</span
+      ><span aria-hidden="true" style="--i: 11">t</span
+      ><span aria-hidden="true" style="--i: 12">m</span
+      ><span aria-hidden="true" style="--i: 13">a</span
+      ><span aria-hidden="true" style="--i: 14">s</span>
+    </h1>
+    <div id="bubble" role="status"></div>
+    <button type="button" id="notice" hidden>🔔 Please make a wish</button>
+    <button type="button" id="toggle" aria-controls="card" aria-expanded="false">Make a wish</button>
+    <section id="card" hidden>
+      <label for="from">From</label><input id="from" maxlength="30" placeholder="Your name" autocomplete="off" />
+      <label for="who">To</label><input id="who" maxlength="30" placeholder="Who is it for?" autocomplete="off" />
+      <label for="msg">Make your wish</label
+      ><textarea id="msg" autocomplete="off" rows="3" maxlength="160" placeholder="Write your wish here…"></textarea>
+      <small>Your names and wish will sent to Fidéle.</small>
+      <button type="button" id="send">Send</button>
+      <div id="out" role="status"></div>
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
