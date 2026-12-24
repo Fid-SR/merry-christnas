@@ -333,7 +333,7 @@ R.domElement.addEventListener("pointerup", (e) => {
   while (o && o !== santa) o = o.parent;
   if (o === santa && santa.visible) {
     jump = 1;
-    say("Ho ho ho ! Joyeux Noël de la part du Père Noël Fidèle !");
+    say("Ho ho ho ! Joyeux Noël !");
   } else if (hit && hit.object.geometry.type === "BoxGeometry") {
     const q = hit.object.position;
     if (!hops.some((k) => k.m === hit.object))
@@ -540,7 +540,7 @@ setTimeout(() => {
 }, 1500);
 setTimeout(() => ($("notice").hidden = true), 9000);
 $("notice").onclick = () => showCard(true);
-setTimeout(() => say("Touchez le Père Noël, les cadeaux ou le ciel !"), 10000);
+setTimeout(() => say("Touchez le Père Noël, les cadeaux ou le ciel !"), 1000);
 
 (function loop(t = 0) {
   if (!calm) {
