@@ -540,7 +540,7 @@ setTimeout(() => {
 }, 1500);
 setTimeout(() => ($("notice").hidden = true), 9000);
 $("notice").onclick = () => showCard(true);
-setTimeout(() => say("Touchez le Père Noël, les cadeaux ou le ciel !"), 5000);
+// setTimeout(() => say("Touchez le Père Noël, les cadeaux ou le ciel !"), 5000);
 
 (function loop(t = 0) {
   if (!calm) {
