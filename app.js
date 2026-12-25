@@ -345,7 +345,7 @@ R.domElement.addEventListener("pointerup", (e) => {
             m.geometry.type === "BoxGeometry",
         )
         .forEach((m) => hops.push({ m, y: m.position.y, life: 1 }));
-    const gifts = ["de la joie", "de la santé", "de la chance", "beaucoup d’amour", "la réussite"];
+    const gifts = ["de la joie", "de la santé", "de la chance", "beaucoup d’amour", "la réussite", "malchancce", "misere"];
     say("Votre cadeau : " + gifts[Math.floor(Math.random() * gifts.length)] + " !");
     firework(hit.point);
   } else firework(ray.ray.at(cam.position.z, new THREE.Vector3()));
@@ -540,7 +540,7 @@ setTimeout(() => {
 }, 1500);
 setTimeout(() => ($("notice").hidden = true), 9000);
 $("notice").onclick = () => showCard(true);
-setTimeout(() => say("Touchez le Père Noël, les cadeaux ou le ciel !"), 1000);
+setTimeout(() => say("Touchez le Père Noël, les cadeaux ou le ciel !"), 5000);
 
 (function loop(t = 0) {
   if (!calm) {
